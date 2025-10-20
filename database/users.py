@@ -8,6 +8,6 @@ from database.base_model import CreatedBaseModel, IDBaseModel
 class User(IDBaseModel, CreatedBaseModel):
     first_name: Mapped[str] = mapped_column(String(255))
     last_name: Mapped[str] = mapped_column(String(255))
-    email: Mapped[EmailStr] = mapped_column(String(255), unique=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True)
     username: Mapped[str] = mapped_column(String(255), unique=True)
-    password: Mapped[str] = mapped_column(String(255))
+    password: Mapped[str] = mapped_column(String(72))

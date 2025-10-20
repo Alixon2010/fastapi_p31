@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str = Field(...)
     POSTGRES_HOST: str = Field(...)
     POSTGRES_PORT: int = Field(...)
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(...)
+    SECRET_KEY: str = Field(...)
+    JWT_ALGORITHM: str = Field(...)
 
     @property
     def postgresql_url(self) -> str:

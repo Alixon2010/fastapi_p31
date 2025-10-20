@@ -17,7 +17,7 @@ first_name, last_name, username, email, password
 
 
 # homework
-1. Tag modeli yozish
+1. Tag modeli yozish # +
 2. register, login apilarini chiqarish
 3. get-me apisini chiqarish
 4. User bilan problemm modelini togrilash

@@ -46,7 +46,7 @@ class Database:
 
     def init(self):
         self._engine = create_async_engine(settings.async_postgresql_url)
-        self._session = async_sessionmaker(self._engine, expire_on_commit=False)()
+        self._session = async_sessionmaker(self._engine, expire_on_commit=False)
 
     async def create_all(self):
         async with self._engine.begin() as conn:
@@ -56,6 +56,10 @@ class Database:
         async with self._engine.begin() as conn:
             await conn.run_sync(Base.metadata.drop_all)
 
+
+async def get_async_session():
+    async with db._session() as session:
+        yield session
 
 db = Database()
 db.init()
